@@ -98,7 +98,8 @@ test('normal speed: a monster that reaches the hero costs a heart and shows the 
   test.slow();
   await startPractice(page, { lang: 'en', ops: ['add'], range: 10, speed: 'normal', missing: false });
   const p = await currentProblem(page);
-  await expect(page.locator('.feedback')).toBeVisible({ timeout: 20_000 });
+  // 12 s of game time; Phaser caps the frame delta, so on a slow CI renderer this takes longer in real time.
+  await expect(page.locator('.feedback')).toBeVisible({ timeout: 60_000 });
   await expect(page.locator('.fb-main')).toContainText(`The monster reached you. The correct answer is ${solve(p)}.`);
   expect(await fullHearts(page)).toBe(2);
 });

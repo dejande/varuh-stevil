@@ -129,6 +129,10 @@ Strings live in `src/i18n/sl.json` and `src/i18n/en.json` as ICU MessageFormat. 
 
 Newest first. Every change to the repo adds a line here.
 
+### 2026-11-10: Steadier deploy check
+
+- The end-to-end test for a monster reaching the hero waits up to 60 s. On the slow CI renderer the 12-second monster took longer than 20 s, which blocked the deploy of the notes update.
+
 ### 2026-11-05: Notes brought up to date
 
 - `CLAUDE.md` describes the current state (milestones 1–3 live), the code map, how to push and watch deploys, and the pitfalls found on the way.
